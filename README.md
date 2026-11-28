@@ -1,0 +1,33 @@
+# Blood Donation & Donor Directory (CSE 302 Mini Project)
+
+SQLite database + static website (runs real SQL in the browser via sql.js).
+
+## Files
+- `schema.sql`: tables, 3 views, 1 trigger
+- `data.sql`: sample Dhaka data
+- `queries.sql`: 13 demo queries (`-- Qn:` marks each query)
+- `index.html`: website (directory, request board, add forms, SQL runner)
+
+## Open the database
+- DB Browser for SQLite or CLI: `sqlite3 blood.db < schema.sql && sqlite3 blood.db < data.sql`
+- Then run `queries.sql` (or paste queries one by one).
+
+## Website
+Hosted with GitHub Pages: Settings > Pages > Deploy from branch `main` / root.
+Locally, serve over HTTP (`python -m http.server`); opening the file directly will not load the .sql files.
+Changes made on the site (new donors, requests, donations) are saved in the browser (localStorage), so they survive a reload. They are stored per browser/device, not shared between visitors. Admin > Add Data > "Reset to sample data" restores the original data.
+
+## Accounts (website)
+- **User**: choose "User" to enter. Can see only eligible donors (name + blood group) and the requests list (no contact phone), and can post a blood request. Uses views `v_public_donors` and `v_public_requests`.
+- **Admin**: choose "Admin" and enter the password. Full access: directory (phone, area, last donation date), request board, add data, SQL runner.
+- SQLite has no GRANT, so the website enforces this by letting User queries touch only the public views.
+
+## Auto-fulfil
+Log a donation for a request (Admin > Add Data); when donated units reach units needed, a trigger sets the request to Fulfilled.
+
+## Donation rules
+- One bag (unit) per donation (`CHECK (units = 1)`). A request needing 2 units needs 2 donations.
+- After donating, a donor is ineligible for 90 days. Trigger `trg_check_90_days` rejects a donation made within 90 days of the last one.
+
+## Team
+Add names, IDs, and report/slides links here.
