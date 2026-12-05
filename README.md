@@ -38,4 +38,8 @@ Log a donation for a request (Admin > Add Data); when donated units reach units 
 - A person (matched by contact phone) can have only one pending request. Trigger `trg_one_open_request` blocks a new one until the earlier request is Fulfilled (a Cancelled request does not block).
 
 ## Team
-Add names, IDs, and report/slides links here.
+- Tashin Ahmed (ID: 2024-3-60-564)
+- Farhan Khan (ID: 2024-3-60-565)
+- Tanmim Ahmed (ID: 2024-3-60-784)
+  
+Report & Presentation Slide Link- https://drive.google.com/drive/folders/1JWJDmRsNY0nk0rtg38rFTBTHGG5tyek4?usp=sharing
